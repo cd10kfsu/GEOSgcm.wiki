@@ -1,4 +1,32 @@
-
+### Current progress
+```
+-------+---------+---------+--------------
+Config | Install |  Check  |   Package
+-------+---------+---------+--------------
+  ok   |   ok    |   --    | antlr2
+  ok   |   ok    |   ok    | gsl
+  ok   |   ok    |   ok    | jpeg
+  ok   |   ok    |   ok    | zlib
+  ok   |   ok    |   ok    | szlib
+  ok   |   ok    |   --    | curl
+  ok   |   ok    |   ok    | hdf4
+  ok   |   ok    |   ok    | hdf5
+  ok   |   ok    |   --    | netcdf
+  ok   |   ok    |   ok    | netcdf-fortran
+  ok   |   ok    |   --    | netcdf-cxx4
+  ok   |   ok    |   ok    | udunits2
+  ok   |   ok    |   ok    | nco
+  ok   |   ok    |   --    | cdo
+  ok   |   ok    |   --    | nccmp
+  ok   |   ok    |   --    | esmf
+  ok   |   ok    |   --    | xgboost
+  ok   |   ok    |   --    | GFE
+  ok   |   ok    |   --    | FLAP
+  ok   |   ok    |   --    | hdfeos
+  ok   |   ok    |   --    | hdfeos5
+  ok   |   ok    |   --    | SDPToolkit
+-------+---------+---------+--------------
+```
 
 ### udunits2
 1. need `lexpat`
