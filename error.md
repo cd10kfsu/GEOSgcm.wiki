@@ -1,3 +1,6 @@
+### hdf4
+after installation, copy `/x86_64-pc-linux-gnu/gfortran/Linux/lib/libmfhdf.*` to `hdf4/mfhdf/libsrc/.libs/` to avoid the hdf4, hdfeos error
+
 ### hdfeos5
 remove `lexpat` in `GNUMakefile`
 
