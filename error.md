@@ -1,0 +1,41 @@
+Error message:
+```
+Installing GFE
+[  8%] Built target generate-type-incs
+[ 10%] Built target generate-template-incs
+[ 10%] Built target force-generation-of-includes
+[ 17%] Built target m4_type_includes
+[ 26%] Built target gftl-shared-v1
+[ 26%] Built target demo.x
+[ 46%] Built target gftl-shared-v2
+[ 67%] Built target gftl-shared-v2-as-default
+[ 69%] Built target fargparse
+[ 70%] Built target posix_predefined.x
+[ 70%] Built target generate_posix_parameters
+[ 76%] Built target funit-core
+[ 76%] Building Fortran object pFUnit/src/funit/fhamcrest/CMakeFiles/fhamcrest.dir/BaseDescription.F90.o
+/Users/cda14/Documents/model/GEOS/ESMA-Baselibs/GFE/pFUnit/src/funit/fhamcrest/BaseDescription.F90:43:23:
+
+   43 |       module procedure description_of_real128
+      |                       1
+Error: Procedure 'description_of_real128' in generic interface 'description_of' at (1) is neither function nor subroutine; did you mean 'description_of_real32'?
+make[4]: *** [pFUnit/src/funit/fhamcrest/CMakeFiles/fhamcrest.dir/BaseDescription.F90.o] Error 1
+make[3]: *** [pFUnit/src/funit/fhamcrest/CMakeFiles/fhamcrest.dir/all] Error 2
+make[2]: *** [all] Error 2
+make[1]: *** [GFE.install] Error 2
+```
+
+
+Solution:
+```
+#if (defined(_ISO_REAL128) && (_ISO_REAL128 != _REAL_DEFAULT_KIND) && (_ISO_REAL128 != _DOUBLE_DEFAULT_KIND))
+      module procedure description_of_real128
+#endif
+      module procedure description_of_complex32
+      module procedure description_of_complex64
+#if (defined(_ISO_REAL128) && (_ISO_REAL128 != _REAL_DEFAULT_KIND) && (_ISO_REAL128 != _DOUBLE_DEFAULT_KIND))
+      module procedure description_of_complex128
+#endif
+```
+
+/Users/cda14/Documents/model/GEOS/ESMA-Baselibs/GFE/pFUnit/src/funit/fhamcrest/BaseDescription.F90
