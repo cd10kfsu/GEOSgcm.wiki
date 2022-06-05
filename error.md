@@ -1,3 +1,7 @@
+### hdfeos5
+remove `lexpat` in `GNUMakefile`
+
+### GFE 
 Error message:
 ```
 Installing GFE
