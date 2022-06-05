@@ -1,5 +1,23 @@
-### udunits32, cdo
-these two requires `lexpat`.
+
+
+### udunits2
+1. need `lexpat`
+1. need makeinfo: `apt-get install texinfo`
+2. install expat, and move include & lib into GEOS_ESMA
+3. Add the following into GNUMakefile
+```
+udunits2.install: udunits2.config
+        @echo "Installing udunits2"
+        @mkdir -p $(prefix)/bin $(prefix)/lib $(prefix)/include/udunits2
+        @(cd udunits2; \
+          export PATH="$(prefix)/bin:$(PATH)" ;\
+          $(MAKE) all ;\
+          $(MAKE) -e install)
+        touch $@
+```
+
+### cdo
+1. need `udunits2` & `lexpat`
 
 ### hdf4
 after installation, copy `/x86_64-pc-linux-gnu/gfortran/Linux/lib/libmfhdf.*` to `hdf4/mfhdf/libsrc/.libs/` to avoid the hdf4, hdfeos error
@@ -7,7 +25,9 @@ after installation, copy `/x86_64-pc-linux-gnu/gfortran/Linux/lib/libmfhdf.*` to
 ### hdfeos5
 remove `lexpat` in `GNUMakefile`
 
-### GFE 
+
+
+### (removed) GFE 
 Error message:
 ```
 Installing GFE
