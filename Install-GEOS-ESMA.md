@@ -1,4 +1,10 @@
-### Current progress
+## Current Progress (v6.2.14)
+
+
+
+
+
+## Current progress (v7.2)
 ```
 -------+---------+---------+--------------
 Config | Install |  Check  |   Package
@@ -27,6 +33,7 @@ Config | Install |  Check  |   Package
   ok   |   ok    |   --    | SDPToolkit
 -------+---------+---------+--------------
 ```
+## Compiling
 
 ### udunits2
 1. need `lexpat`
@@ -97,3 +104,16 @@ Solution:
 ```
 
 /Users/cda14/Documents/model/GEOS/ESMA-Baselibs/GFE/pFUnit/src/funit/fhamcrest/BaseDescription.F90
+
+
+## Checking
+### hdfeos5.check
+if gfortran version >=10, modify `h5fc`, modify `FCFLAGSBASE="-fallow-argument-mismatch"
+
+### esmf.check
+needs use python2. If python does not exist in your $PATH, create a soft link of python2 to python. 
+
+### netcdf.check
+expect one test failure. related to remote test.
+
+
