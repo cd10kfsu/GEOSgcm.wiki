@@ -1,6 +1,3 @@
-## Installing GEOSgcm
-
-
 ### Install GEOS EMSA-baselibs
 #### Code structure of EMSA-baselibs
 EMSA-baselibs includes low-level libs (e.g., NetCDF, jpeg) that are used by GEOSgcm. We need to be installed before installing GEOSgcm.
