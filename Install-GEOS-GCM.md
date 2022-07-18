@@ -26,8 +26,6 @@ cd ESMA-Baselibs
 make download
 ```
 
-
-
 #### Compiling steps
 1. set environment variables. Create file `setenv_esma.sh`, which is
 ```
@@ -47,10 +45,88 @@ export ES_FC=gfortran
 
 printenv CC CXX F77 F90 FC MPICC MPICXX MPIFC ES_CC ES_CXX ES_FC
 ```
-Then in the current terminal page, type
+2. activate these env variables by running
 ```
 source setenv_esma.sh
 ```
+3. check installation status of all libraries
+```
+make verify ESMF_COMM=<mpistack>
+```
+where `<mpistack>` (see `esmf/INSTALL` for more details) can be
+- mpt 
+- openmpi
+- mpich3
+- mvapich2
+- intelmpi
+In our example, our MPI implementation is `openmpi`, so we will use `make verify ESMF_COMM=openmpi`. This gives you
+```
+MKFILE_PATH = /home/cda/Documents/work/model-test/ESMA-Baselibs/GNUmakefile
+MKFILE_DIR = /home/cda/Documents/work/model-test/ESMA-Baselibs/
+MKFILE_DIRNAME = ESMA-Baselibs
+SUBDIRS = antlr2 gsl jpeg zlib szlib curl hdf4 hdf5 netcdf netcdf-fortran netcdf-cxx4 udunits2 nco cdo nccmp esmf xgboost gFTL gFTL-shared fArgParse pFUnit yaFyaml pFlogger FLAP hdfeos hdfeos5 SDPToolkit
+BUILD_DAP = --disable-dap
+GFORTRAN_VERSION_GTE_10 = 1
+MACOS_VERSION =
+MMACOS_MIN =
+ALLOW_ARGUMENT_MISMATCH = -fallow-argument-mismatch
+CC_IS_CLANG = FALSE
+NO_IMPLICIT_FUNCTION_ERROR =
+NAG_FCFLAGS =
+FC_FROM_ENV = TRUE
+CC_FROM_ENV = TRUE
+CXX_FROM_ENV = TRUE
+FC = gfortran
+CC = gcc
+CXX = g++
+MPIFC = mpifort
+MPICC = mpicc
+MPICXX = mpic++
+NC_FC = mpifort
+NC_CC = mpicc
+NC_CXX = mpic++
+ES_FC = gfortran
+ES_CC = gcc
+ES_CXX = g++
+FORTRAN_VERSION = --version
+ESMF_COMM = openmpi
+ESMF_COMPILER = gfortran
+-------+---------+---------+--------------
+Config | Install |  Check  |   Package
+-------+---------+---------+--------------
+  ok   |   --    |   --    | antlr2
+  --   |   --    |   --    | gsl
+  --   |   --    |   --    | jpeg
+  --   |   --    |   --    | zlib
+  --   |   --    |   --    | szlib
+  --   |   --    |   --    | curl
+  --   |   --    |   --    | hdf4
+  --   |   --    |   --    | hdf5
+  --   |   --    |   --    | netcdf
+  --   |   --    |   --    | netcdf-fortran
+  --   |   --    |   --    | netcdf-cxx4
+  --   |   --    |   --    | udunits2
+  --   |   --    |   --    | nco
+  --   |   --    |   --    | cdo
+  --   |   --    |   --    | nccmp
+  --   |   --    |   --    | esmf
+  --   |   --    |   --    | xgboost
+  --   |   --    |   --    | gFTL
+  --   |   --    |   --    | gFTL-shared
+  --   |   --    |   --    | fArgParse
+  --   |   --    |   --    | pFUnit
+  --   |   --    |   --    | yaFyaml
+  --   |   --    |   --    | pFlogger
+  --   |   --    |   --    | FLAP
+  --   |   --    |   --    | hdfeos
+  --   |   --    |   --    | hdfeos5
+  --   |   --    |   --    | SDPToolkit
+-------+---------+---------+--------------
+```
+
+
+
+
 #### Checking steps
 
 ### Install GEOSgcm
