@@ -167,8 +167,16 @@ udunits2.install: udunits2.config
           $(MAKE) -e install)
         touch $@
 ```
-2. Remove all the `-lexpat` in the file `GNUmakefile`
-3. Then compile all the libraries
+2. Then compile all the libraries
+```
+make antlr2.install ESMF_COMM=openmpi
+```
+3. copy `lexpat` to 
+```
+cp libexpat/lib/libexpat.* x86_64-pc-linux-gnu/gfortran/Linux/lib/
+cp libexpat/include/expat* x86_64-pc-linux-gnu/gfortran/Linux/include/
+```
+4. run
 ```
 make install ESMF_COMM=openmpi
 ```
