@@ -8,7 +8,7 @@ After `git clone` the ESMA-baselibs, for each lib, it generates three blank file
 
 #### Verison tested
 1. System info: 
-    - Ubuntu 20.04 LTS (Linux_x86) + gnu version 11.2.0 (gcc, gfortran, g++) + openmpi
+    - Ubuntu 20.04 LTS (Linux_x86) + gnu version 11.2.0 (gcc, gfortran, g++) + openmpi 4.1.2
 2. EMSA-baselibs tested: 
     - v6.2.14,
     - v7.1.0, 
