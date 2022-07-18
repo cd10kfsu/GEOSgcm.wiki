@@ -148,7 +148,11 @@ make
 make install
 ``` 
 
-
+##### Install texinfo
+We utilize the `apt` utility by Ubuntu system,
+```
+apt-get install texinfo
+```
 
 
 
