@@ -167,20 +167,56 @@ udunits2.install: udunits2.config
           $(MAKE) -e install)
         touch $@
 ```
-2. Then compile all the libraries
+2. For the section at `udunits2.config`, add `-lexpat` between `$(LIB_CURL)` and `-ldl -lm`
+3. Then compile all the libraries
 ```
 make antlr2.install ESMF_COMM=openmpi
 ```
 3. copy `lexpat` to 
 ```
-cp libexpat/lib/libexpat.* x86_64-pc-linux-gnu/gfortran/Linux/lib/
-cp libexpat/include/expat* x86_64-pc-linux-gnu/gfortran/Linux/include/
+cp libexpat/lib/libexpat.* x86_64-pc-linux-gnu/gfortran/Linux/lib/.
+cp libexpat/include/expat* x86_64-pc-linux-gnu/gfortran/Linux/include/.
 ```
 4. run
 ```
 make install ESMF_COMM=openmpi
 ```
-
+After a while, you will encounter the error stopping the compiling process.
+If running `make verify ESMF_COMM=openmpi`, then you get
+```
+-------+---------+---------+--------------
+Config | Install |  Check  |   Package
+-------+---------+---------+--------------
+  ok   |   ok    |   --    | antlr2
+  ok   |   ok    |   --    | gsl
+  ok   |   ok    |   --    | jpeg
+  ok   |   ok    |   --    | zlib
+  ok   |   ok    |   --    | szlib
+  ok   |   ok    |   --    | curl
+  ok   |   --    |   --    | hdf4
+  ok   |   ok    |   --    | hdf5
+  ok   |   ok    |   --    | netcdf
+  ok   |   ok    |   --    | netcdf-fortran
+  ok   |   ok    |   --    | netcdf-cxx4
+  --   |   --    |   --    | udunits2
+  ok   |   ok    |   --    | nco
+  --   |   --    |   --    | cdo
+  --   |   --    |   --    | nccmp
+  ok   |   ok    |   --    | esmf
+  ok   |   ok    |   --    | xgboost
+  ok   |   ok    |   --    | gFTL
+  ok   |   ok    |   --    | gFTL-shared
+  ok   |   ok    |   --    | fArgParse
+  ok   |   ok    |   --    | pFUnit
+  ok   |   ok    |   --    | yaFyaml
+  ok   |   ok    |   --    | pFlogger
+  ok   |   ok    |   --    | FLAP
+  --   |   --    |   --    | hdfeos
+  --   |   --    |   --    | hdfeos5
+  --   |   --    |   --    | SDPToolkit
+-------+---------+---------+--------------
+```
+5. Run `make udunits2.install ESMF_COMM=openmpi` 
 
 
 
