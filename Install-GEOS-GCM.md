@@ -15,6 +15,17 @@ After `git clone` the ESMA-baselibs, for each lib, it generates three blank file
     - v7.2.0.
 
 #### Downloading steps
+1. Obtain ESMA Baselibs **v6.2.14** from https://github.com/GEOS-ESM/ESMA-Baselibs
+```
+git clone --recurse-submodules -b v6.2.14 https://github.com/GEOS-ESM/ESMA-Baselibs.git
+```
+This will create a directory `ESMA-Baselibs`.
+2. Enter `ESMA-Baselibs`, and download libraries not held on github
+```
+cd ESMA-Baselibs
+make download
+```
+
 
 
 #### Compiling steps
