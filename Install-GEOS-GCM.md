@@ -155,6 +155,26 @@ apt-get install texinfo
 ```
 
 
+##### Install remaining libraries
+1. Add the following section to `GNUmakefile` above the line `cdo.install: cdo.config`
+```
+udunits2.install: udunits2.config
+        @echo "Installing udunits2"
+        @mkdir -p $(prefix)/bin $(prefix)/lib $(prefix)/include/udunits2
+        @(cd udunits2; \
+          export PATH="$(prefix)/bin:$(PATH)" ;\
+          $(MAKE) all ;\
+          $(MAKE) -e install)
+        touch $@
+```
+2. Remove all the `-lexpat` in the file `GNUmakefile`
+3. Then compile all the libraries
+```
+make install ESMF_COMM=openmpi
+```
+
+
+
 
 
 #### Checking steps
