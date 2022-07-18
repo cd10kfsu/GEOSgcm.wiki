@@ -182,7 +182,7 @@ cp libexpat/include/expat* x86_64-pc-linux-gnu/gfortran/Linux/include/.
 make install ESMF_COMM=openmpi
 ```
 After a while, you will encounter the error stopping the compiling process.
-If running `make verify ESMF_COMM=openmpi`, then you get
+If running `make verify ESMF_COMM=openmpi`, then you will get
 ```
 -------+---------+---------+--------------
 Config | Install |  Check  |   Package
@@ -216,9 +216,23 @@ Config | Install |  Check  |   Package
   --   |   --    |   --    | SDPToolkit
 -------+---------+---------+--------------
 ```
-5. Run `make udunits2.install ESMF_COMM=openmpi` 
-
-
+5. Run `make udunits2.install ESMF_COMM=openmpi`. Run `make verify ESMF=openmpi` and you will see for `udunits2`
+```
+  ok   |   ok    |   --    | udunits2
+```
+6. Solve HDF4 compiling issue
+```
+cp ../x86_64-pc-linux-gnu/gfortran/Linux/lib/libmfhdf.* hdf4/mfhdf/libsrc/.libs/.
+make hdf4.install ESMF_COMM=openmpi
+```
+Run `make verify ESMF=openmpi` and you will see for `hdf4`
+```
+  ok   |   ok    |   --    | hdf4
+```
+7. To compile the remaining libraries, run
+```
+make install ESMF_COMM=openmpi
+```
 
 
 #### Checking steps
