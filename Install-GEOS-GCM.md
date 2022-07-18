@@ -94,7 +94,7 @@ ESMF_COMPILER = gfortran
 -------+---------+---------+--------------
 Config | Install |  Check  |   Package
 -------+---------+---------+--------------
-  ok   |   --    |   --    | antlr2
+  --   |   --    |   --    | antlr2
   --   |   --    |   --    | gsl
   --   |   --    |   --    | jpeg
   --   |   --    |   --    | zlib
@@ -123,6 +123,32 @@ Config | Install |  Check  |   Package
   --   |   --    |   --    | SDPToolkit
 -------+---------+---------+--------------
 ```
+
+#### Install additional packages required by EMSA-libs
+Among the libraries included by `ESMA-libs`, 
+- `udunits2` requires `expat`, 
+- `cdo` requires `udunits2` & `expat`
+- `texinfo` is required by one library.
+So we need to install `expat` and `texinfo` first.
+
+##### Install expat 
+1. Download `expat`
+```
+<assume you are now inside esma-libs>
+cd ..
+git clone https://github.com/libexpat/libexpat.git
+```
+A directory called `libexpat` should be ceated.
+2. Install `expat`
+```
+cd libexpat/expat
+./buildconf.sh
+./configure --prefix=/home/cda/Documents/work/model-test/libexpat
+make 
+make install
+``` 
+
+
 
 
 
