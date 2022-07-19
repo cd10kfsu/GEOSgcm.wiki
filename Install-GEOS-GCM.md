@@ -233,7 +233,44 @@ Run `make verify ESMF=openmpi` and you will see for `hdf4`
 ```
 make install ESMF_COMM=openmpi
 ```
-
+8. Check if all libraries are compiled successfully
+```
+make verify ESMF_COMM=openmpi
+```
+which should gives 
+```
+-------+---------+---------+--------------
+Config | Install |  Check  |   Package
+-------+---------+---------+--------------
+  ok   |   ok    |   --    | antlr2
+  ok   |   ok    |   --    | gsl
+  ok   |   ok    |   --    | jpeg
+  ok   |   ok    |   --    | zlib
+  ok   |   ok    |   --    | szlib
+  ok   |   ok    |   --    | curl
+  ok   |   ok    |   --    | hdf4
+  ok   |   ok    |   --    | hdf5
+  ok   |   ok    |   --    | netcdf
+  ok   |   ok    |   --    | netcdf-fortran
+  ok   |   ok    |   --    | netcdf-cxx4
+  ok   |   ok    |   --    | udunits2
+  ok   |   ok    |   --    | nco
+  ok   |   ok    |   --    | cdo
+  ok   |   ok    |   --    | nccmp
+  ok   |   ok    |   --    | esmf
+  ok   |   ok    |   --    | xgboost
+  ok   |   ok    |   --    | gFTL
+  ok   |   ok    |   --    | gFTL-shared
+  ok   |   ok    |   --    | fArgParse
+  ok   |   ok    |   --    | pFUnit
+  ok   |   ok    |   --    | yaFyaml
+  ok   |   ok    |   --    | pFlogger
+  ok   |   ok    |   --    | FLAP
+  ok   |   ok    |   --    | hdfeos
+  ok   |   ok    |   --    | hdfeos5
+  ok   |   ok    |   --    | SDPToolkit
+-------+---------+---------+--------------
+```
 
 #### Checking steps
 
