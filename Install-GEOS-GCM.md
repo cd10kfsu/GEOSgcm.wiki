@@ -1,4 +1,4 @@
-### Install GEOS EMSA-baselibs
+## Install GEOS EMSA-baselibs
 #### Code structure of EMSA-baselibs
 EMSA-baselibs includes low-level libs (e.g., NetCDF, jpeg) that are used by GEOSgcm. We need to be installed before installing GEOSgcm.
 
@@ -272,12 +272,68 @@ Config | Install |  Check  |   Package
 -------+---------+---------+--------------
 ```
 
-#### Checking steps
-
-### Install GEOSgcm
 
 
+## Install mepo
+1. get `mepo`
+```
+git clone https://github.com/GEOS-ESM/mepo.git
+```
+2. add `mepo` into `PATH`
+```
+export PATH=/home/cda/Documents/work/model-test/mepo:$PATH
+```
 
+
+## Install GEOSgcm
+1. download GEOSgcm
+```
+git clone https://github.com/GEOS-ESM/GEOSgcm.git
+```
+This creates a directory called `GEOSgcm`
+2. Get different source files
+```
+cd GEOSgcm
+mepo clone
+```
+3. Create `setenv_geos_gcm.sh` under `GEOSgcm`, which is 
+```
+export CC=gcc
+export CXX=g++
+export F77=gfortran
+export F90=gfortran
+export FC=gfortran
+export MPICC=mpicc
+export MPICXX=mpic++
+export MPIFC=mpif90
+export ES_CC=gcc
+export ES_CXX=g++
+export ES_FC=gfortran
+
+printenv CC CXX F77 F90 FC MPICC MPICXX MPIFC ES_CC ES_CXX ES_FC
+
+export BASEDIR=/home/cda/Documents/work/model/v6.2.14/x86_64-pc-linux-gnu/gfortran
+
+printenv BASEDIR
+
+export LD_LIBRARY_PATH=${BASEDIR}/Linux/lib
+export LD_LIBRARY_PATH=/usr/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH
+
+printenv LD_LIBRARY_PATH
+
+echo "export BASEDIR=$BASEDIR" > .g5_modules.sh
+echo "export LD_LIBRARY_PATH=$LD_LIBRARY_PATH" >> .g5_modules.sh
+echo "export LD_LIBRARY64_PATH=$LD_LIBRARY_PATH" >> .g5_modules.sh
+```
+Then
+```
+source setenv_geos_gcm.sh
+```
+4. 
+```
+mkdir build
+cmake .. -DBASEDIR=$BASEDIR/Linux  -DCMAKE_Fortran_COMPILER=mpif90 -DCMAKE_C_COMPILER=mpicc -DCMAKE_CXX_COMPILER=mpic++ -DCMAKE_INSTALL_PREFIX=../install
+```
 
 ### download MKL
 1. required `MPL`
