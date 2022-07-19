@@ -286,9 +286,9 @@ export PATH=/home/cda/Documents/work/model-test/mepo:$PATH
 
 
 ## Install GEOSgcm
-1. download GEOSgcm
+1. download GEOSgcm **v10.22.3**
 ```
-git clone https://github.com/GEOS-ESM/GEOSgcm.git
+git clone -b v10.22.3 https://github.com/GEOS-ESM/GEOSgcm.git
 ```
 This creates a directory called `GEOSgcm`
 2. Get different source files
@@ -333,6 +333,10 @@ source setenv_geos_gcm.sh
 ```
 mkdir build
 cmake .. -DBASEDIR=$BASEDIR/Linux  -DCMAKE_Fortran_COMPILER=mpif90 -DCMAKE_C_COMPILER=mpicc -DCMAKE_CXX_COMPILER=mpic++ -DCMAKE_INSTALL_PREFIX=../install
+```
+5. 
+```
+make -j4 install
 ```
 
 ### download MKL
