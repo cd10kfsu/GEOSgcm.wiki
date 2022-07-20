@@ -179,7 +179,7 @@ udunits2.install: udunits2.config
           $(MAKE) -e install)
         touch $@
 ```
-5. For the section at `udunits2.config`, add `-lexpat` between `$(LIB_CURL)` and `-ldl -lm`
+5. For the section at `udunits2.config` of `GNUmakefile`, add `-lexpat` between `$(LIB_CURL)` and `-ldl -lm`
 6. Then compile the first lib by running
 ```
 make antlr2.install ESMF_COMM=openmpi
@@ -190,8 +190,8 @@ After it finishes and assuming now that you are inside the directory `ESMA-basel
 7. Copy libraries and includes of `lexpat` to the installation directory of `ESMA-baselibs`
 ```
 <assuming you are on the top directory of libexpat>
-cp libexpat/lib/libexpat.* x86_64-pc-linux-gnu/gfortran/Linux/lib/.
-cp libexpat/include/expat* x86_64-pc-linux-gnu/gfortran/Linux/include/.
+cp libexpat/lib/libexpat.* <ARCH>/<COMPILER>/<SYSTEM>/lib/.
+cp libexpat/include/expat* <ARCH>/<COMPILER>/<SYSTEM>/include/.
 ```
 8. Install other packages by running
 ```
@@ -368,4 +368,4 @@ cmake .. -DBASEDIR=$BASEDIR/Linux  -DCMAKE_Fortran_COMPILER=mpif90 -DCMAKE_C_COM
 ```
 make -j4 install
 ```
-You can change 4 to higher numbers (<=12 for maximum efficiency).
+You can change 4 to a larger number to accelerate the compiling process (at most around 8-12 for maximum efficiency).
