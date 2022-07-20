@@ -1,3 +1,18 @@
+## Overview of GEOSgcm installation
+GEOSgcm requires installation of three packages:
+- GEOS EMSA-baselibs (https://github.com/GEOS-ESM/ESMA-Baselibs)
+- mepo (https://github.com/GEOS-ESM/mepo)
+- GEOSgcm (https://github.com/GEOS-ESM/GEOSgcm)
+
+This installation guide is based on the successful installation with the following configurations:
+- System info: 
+    - Ubuntu 20.04 LTS (Linux_x86) + gnu version 11.2.0 (gcc, gfortran, g++) + openmpi 4.1.2
+- GEOS package info:
+    - EMSA-baselibs **v6.2.14** [[3b3c1e4](https://github.com/GEOS-ESM/ESMA-Baselibs/commit/3b3c1e4eca59d0779f1f046968c9517596653e10)]
+    - mepo [[1310b69](https://github.com/GEOS-ESM/mepo/commit/1310b69701b7dc3217b5bf8c46f1d187ef323f73)]
+    - GEOSgcm tag: **v10.22.3** [[8e8c40c](https://github.com/GEOS-ESM/GEOSgcm/commit/8e8c40c97329c7eff8f5d836419d24adc52ab7fd)]
+
+
 ## Install GEOS EMSA-baselibs
 #### Code structure of EMSA-baselibs
 EMSA-baselibs includes low-level libs (e.g., NetCDF, jpeg) that are used by GEOSgcm. We need to be installed before installing GEOSgcm.
@@ -7,12 +22,7 @@ After `git clone` the ESMA-baselibs, for each lib, it generates three blank file
 
 
 #### Verison tested
-1. System info: 
-    - Ubuntu 20.04 LTS (Linux_x86) + gnu version 11.2.0 (gcc, gfortran, g++) + openmpi 4.1.2
-2. EMSA-baselibs tested: 
-    - v6.2.14,
-    - v7.1.0, 
-    - v7.2.0.
+
 
 #### Downloading steps
 1. Obtain ESMA Baselibs **v6.2.14** from https://github.com/GEOS-ESM/ESMA-Baselibs
