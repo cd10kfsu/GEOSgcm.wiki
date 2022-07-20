@@ -14,14 +14,14 @@ This installation guide is based on the successful installation with the followi
 
 
 ## Install GEOS EMSA-baselibs
-#### Code structure of EMSA-baselibs
+
+### Code structure of EMSA-baselibs
 EMSA-baselibs includes low-level libs (e.g., NetCDF, jpeg) used by GEOSgcm. The overall install flow is controlled by the file `GNUMakefile`.
 
 Though we document the installation steps for ESMA-baselibs v6.2.14 here, this guide also works for v7.1.0 and v7.2.0.
 
 
-
-#### Downloading steps
+### Download ESMA-baselibs
 1. Obtain ESMA Baselibs **v6.2.14** from https://github.com/GEOS-ESM/ESMA-Baselibs
 ```
 git clone --recurse-submodules -b v6.2.14 https://github.com/GEOS-ESM/ESMA-Baselibs.git
@@ -34,7 +34,42 @@ cd ESMA-Baselibs
 make download
 ```
 
-#### Compiling steps
+### Install external libraries required by ESMA-baselibs
+Among the libraries included in `ESMA-libs`, 
+- `udunits2` depends on the external library `expat`, 
+- `cdo` requires `udunits2` & `expat`
+- `texinfo` is required by one library.
+So we will first install `expat` and `texinfo`.
+
+#### Install expat 
+1. Download `expat`
+```
+<assume you are now inside esma-libs>
+cd ..
+git clone https://github.com/libexpat/libexpat.git
+```
+which creates a directory called `libexpat`.
+
+2. Install `expat`
+```
+cd libexpat/expat
+export CC=gcc
+export CXX=g++
+./buildconf.sh
+./configure --prefix=<path_to_directory_libexpat>
+make 
+make install
+``` 
+
+#### Install texinfo
+We utilize the `apt` utility by Ubuntu system,
+```
+apt-get install texinfo
+```
+or you can choose to build `texinfo` by yourself from source codes. 
+
+
+### compile ESMA-baselibs
 1. set environment variables. Create file `setenv_esma.sh`, which is
 ```
 #!/bin/bash
@@ -132,41 +167,7 @@ Config | Install |  Check  |   Package
 -------+---------+---------+--------------
 ```
 
-### Install additional packages required by EMSA-libs
-Among the libraries included in `ESMA-libs`, 
-- `udunits2` depends on the external library `expat`, 
-- `cdo` requires `udunits2` & `expat`
-- `texinfo` is required by one library.
-So we will first install `expat` and `texinfo`.
-
-#### Install expat 
-1. Download `expat`
-```
-<assume you are now inside esma-libs>
-cd ..
-git clone https://github.com/libexpat/libexpat.git
-```
-which creates a directory called `libexpat`.
-
-2. Install `expat`
-```
-cd libexpat/expat
-./buildconf.sh
-./configure --prefix=<path_to_directory_libexpat>
-make 
-make install
-``` 
-
-#### Install texinfo
-We utilize the `apt` utility by Ubuntu system,
-```
-apt-get install texinfo
-```
-or you can choose to build `texinfo` by yourself from source codes. 
-
-
-#### Install ESMA-baselibs
-1. Add the following section to `GNUmakefile` above the line `jpeg.install: `
+4. Add the following section to `GNUmakefile` above the line `jpeg.install: `
 ```
 udunits2.install: udunits2.config
         @echo "Installing udunits2"
@@ -177,21 +178,21 @@ udunits2.install: udunits2.config
           $(MAKE) -e install)
         touch $@
 ```
-2. For the section at `udunits2.config`, add `-lexpat` between `$(LIB_CURL)` and `-ldl -lm`
-3. Then compile the first lib by running
+5. For the section at `udunits2.config`, add `-lexpat` between `$(LIB_CURL)` and `-ldl -lm`
+6. Then compile the first lib by running
 ```
 make antlr2.install ESMF_COMM=openmpi
 ```
 After it finishes and assuming now that you are inside the directory `ESMA-baselibs`, you will see under `../` a directory called 
 `<ARCH>/<COMPILER>/<SYSTEM>`. For example, mine is `x86_64-pc-linux-gnu/gfortran/Linux`. This is the place where libraries of `ESMA-baselibs` is being installed.
 
-4. Copy libraries and includes of `lexpat` to the installation directory of `ESMA-baselibs`
+7. Copy libraries and includes of `lexpat` to the installation directory of `ESMA-baselibs`
 ```
 <assuming you are on the top directory of libexpat>
 cp libexpat/lib/libexpat.* x86_64-pc-linux-gnu/gfortran/Linux/lib/.
 cp libexpat/include/expat* x86_64-pc-linux-gnu/gfortran/Linux/include/.
 ```
-5. Install other packages by running
+8. Install other packages by running
 ```
 make install ESMF_COMM=openmpi
 ```
@@ -231,8 +232,7 @@ Config | Install |  Check  |   Package
   --   |   --    |   --    | SDPToolkit
 -------+---------+---------+--------------
 ```
-
-6. Install `udunits2` by running
+9. Install `udunits2` by running
 ```
 make udunits2.install ESMF_COMM=openmpi
 ``` 
@@ -240,8 +240,7 @@ Running `make verify ESMF=openmpi` should gives you an updated status of `udunit
 ```
   ok   |   ok    |   --    | udunits2
 ```
-
-7. Solve HDF4 compiling issue
+10. Solve HDF4 compiling issue
 ```
 cp ../x86_64-pc-linux-gnu/gfortran/Linux/lib/libmfhdf.* hdf4/mfhdf/libsrc/.libs/.
 make hdf4.install ESMF_COMM=openmpi
@@ -250,13 +249,11 @@ Running `make verify ESMF=openmpi` should gives you an updated status of `hdf4`
 ```
   ok   |   ok    |   --    | hdf4
 ```
-
-8. Finish compiling the remaining libraries by running
+11. Finish compiling the remaining libraries by running
 ```
 make install ESMF_COMM=openmpi
 ```
-
-9. Check if all libraries are compiled successfully
+12. Check if all libraries are compiled successfully
 ```
 make verify ESMF_COMM=openmpi
 ```
@@ -296,7 +293,6 @@ Config | Install |  Check  |   Package
 ```
 
 
-
 ## Install mepo
 1. get `mepo`
 ```
@@ -309,17 +305,26 @@ export PATH=/home/cda/Documents/work/model-test/mepo:$PATH
 
 
 ## Install GEOSgcm
+
+### Install external libraries required by GEOSgcm
+`MPL` inside `GEOSgcm` reqires `lapack` and `blas` libs. We utilize the Ubuntu system, using `apt-get` to install the `MKL` libs which include implementation of `lapack` and `blas`.
+```
+apt-get install lib-mkl
+```
+
+### Compile GEOSgcm
 1. download GEOSgcm **v10.22.3**
 ```
 git clone -b v10.22.3 https://github.com/GEOS-ESM/GEOSgcm.git
 ```
-This creates a directory called `GEOSgcm`
-2. Get different source files
+which creates a directory called `GEOSgcm`.
+
+2. Get source codes of `GEOGgcm` from different repos
 ```
 cd GEOSgcm
 mepo clone
 ```
-3. Create `setenv_geos_gcm.sh` under `GEOSgcm`, which is 
+3. Create `setenv_geos_gcm.sh` under `GEOSgcm` and modify it based on your configuration, which is 
 ```
 export CC=gcc
 export CXX=g++
@@ -348,22 +353,18 @@ echo "export BASEDIR=$BASEDIR" > .g5_modules.sh
 echo "export LD_LIBRARY_PATH=$LD_LIBRARY_PATH" >> .g5_modules.sh
 echo "export LD_LIBRARY64_PATH=$LD_LIBRARY_PATH" >> .g5_modules.sh
 ```
-Then
+Activate the env variables by running
 ```
 source setenv_geos_gcm.sh
 ```
-4. 
+4. Create Makefiles using CMake in the new directory `build`
 ```
+<assuming you are in the directory of GEOSgcm>
 mkdir build
 cmake .. -DBASEDIR=$BASEDIR/Linux  -DCMAKE_Fortran_COMPILER=mpif90 -DCMAKE_C_COMPILER=mpicc -DCMAKE_CXX_COMPILER=mpic++ -DCMAKE_INSTALL_PREFIX=../install
 ```
-5. 
+5. Start building
 ```
 make -j4 install
 ```
-
-### download MKL
-1. required `MPL`
-2. run command `apt-get install lib-mkl`
-
-### LD_LIBRARY_PATH
+You can change 4 to higher numbers (<=12 for maximum efficiency).
