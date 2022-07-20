@@ -132,39 +132,41 @@ Config | Install |  Check  |   Package
 -------+---------+---------+--------------
 ```
 
-#### Install additional packages required by EMSA-libs
-Among the libraries included by `ESMA-libs`, 
-- `udunits2` requires `expat`, 
+### Install additional packages required by EMSA-libs
+Among the libraries included in `ESMA-libs`, 
+- `udunits2` depends on the external library `expat`, 
 - `cdo` requires `udunits2` & `expat`
 - `texinfo` is required by one library.
-So we need to install `expat` and `texinfo` first.
+So we will first install `expat` and `texinfo`.
 
-##### Install expat 
+#### Install expat 
 1. Download `expat`
 ```
 <assume you are now inside esma-libs>
 cd ..
 git clone https://github.com/libexpat/libexpat.git
 ```
-A directory called `libexpat` should be ceated.
+which creates a directory called `libexpat`.
+
 2. Install `expat`
 ```
 cd libexpat/expat
 ./buildconf.sh
-./configure --prefix=/home/cda/Documents/work/model-test/libexpat
+./configure --prefix=<path_to_directory_libexpat>
 make 
 make install
 ``` 
 
-##### Install texinfo
+#### Install texinfo
 We utilize the `apt` utility by Ubuntu system,
 ```
 apt-get install texinfo
 ```
+or you can choose to build `texinfo` by yourself from source codes. 
 
 
-##### Install remaining libraries
-1. Add the following section to `GNUmakefile` above the line `cdo.install: cdo.config`
+#### Install ESMA-baselibs
+1. Add the following section to `GNUmakefile` above the line `jpeg.install: `
 ```
 udunits2.install: udunits2.config
         @echo "Installing udunits2"
@@ -176,21 +178,26 @@ udunits2.install: udunits2.config
         touch $@
 ```
 2. For the section at `udunits2.config`, add `-lexpat` between `$(LIB_CURL)` and `-ldl -lm`
-3. Then compile all the libraries
+3. Then compile the first lib by running
 ```
 make antlr2.install ESMF_COMM=openmpi
 ```
-3. copy `lexpat` to 
+After it finishes and assuming now that you are inside the directory `ESMA-baselibs`, you will see under `../` a directory called 
+`<ARCH>/<COMPILER>/<SYSTEM>`. For example, mine is `x86_64-pc-linux-gnu/gfortran/Linux`. This is the place where libraries of `ESMA-baselibs` is being installed.
+
+4. Copy libraries and includes of `lexpat` to the installation directory of `ESMA-baselibs`
 ```
+<assuming you are on the top directory of libexpat>
 cp libexpat/lib/libexpat.* x86_64-pc-linux-gnu/gfortran/Linux/lib/.
 cp libexpat/include/expat* x86_64-pc-linux-gnu/gfortran/Linux/include/.
 ```
-4. run
+5. Install other packages by running
 ```
 make install ESMF_COMM=openmpi
 ```
-After a while, you will encounter the error stopping the compiling process.
-If running `make verify ESMF_COMM=openmpi`, then you will get
+After a while, you will encounter the error stopping the compiling process. 
+
+If running `make verify ESMF_COMM=openmpi`, then you will see the following infos:
 ```
 -------+---------+---------+--------------
 Config | Install |  Check  |   Package
@@ -224,24 +231,32 @@ Config | Install |  Check  |   Package
   --   |   --    |   --    | SDPToolkit
 -------+---------+---------+--------------
 ```
-5. Run `make udunits2.install ESMF_COMM=openmpi`. Run `make verify ESMF=openmpi` and you will see for `udunits2`
+
+6. Install `udunits2` by running
+```
+make udunits2.install ESMF_COMM=openmpi
+``` 
+Running `make verify ESMF=openmpi` should gives you an updated status of `udunits2`
 ```
   ok   |   ok    |   --    | udunits2
 ```
-6. Solve HDF4 compiling issue
+
+7. Solve HDF4 compiling issue
 ```
 cp ../x86_64-pc-linux-gnu/gfortran/Linux/lib/libmfhdf.* hdf4/mfhdf/libsrc/.libs/.
 make hdf4.install ESMF_COMM=openmpi
 ```
-Run `make verify ESMF=openmpi` and you will see for `hdf4`
+Running `make verify ESMF=openmpi` should gives you an updated status of `hdf4`
 ```
   ok   |   ok    |   --    | hdf4
 ```
-7. To compile the remaining libraries, run
+
+8. Finish compiling the remaining libraries by running
 ```
 make install ESMF_COMM=openmpi
 ```
-8. Check if all libraries are compiled successfully
+
+9. Check if all libraries are compiled successfully
 ```
 make verify ESMF_COMM=openmpi
 ```
