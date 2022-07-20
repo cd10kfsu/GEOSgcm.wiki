@@ -4,7 +4,7 @@ GEOSgcm requires installation of three packages:
 - mepo (https://github.com/GEOS-ESM/mepo)
 - GEOSgcm (https://github.com/GEOS-ESM/GEOSgcm)
 
-This installation guide is based on the successful installation with the following configurations:
+This installation guide is based on the successful installation on a local PC with the following configurations:
 - System info: 
     - Ubuntu 20.04 LTS (Linux_x86) + gnu version 11.2.0 (gcc, gfortran, g++) + openmpi 4.1.2
 - GEOS package info:
