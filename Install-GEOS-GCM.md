@@ -15,13 +15,10 @@ This installation guide is based on the successful installation with the followi
 
 ## Install GEOS EMSA-baselibs
 #### Code structure of EMSA-baselibs
-EMSA-baselibs includes low-level libs (e.g., NetCDF, jpeg) that are used by GEOSgcm. We need to be installed before installing GEOSgcm.
+EMSA-baselibs includes low-level libs (e.g., NetCDF, jpeg) used by GEOSgcm. The overall install flow is controlled by the file `GNUMakefile`.
 
-After `git clone` the ESMA-baselibs, for each lib, it generates three blank files `.config`, `.install`, `.check` 
+Though we document the installation steps for ESMA-baselibs v6.2.14 here, this guide also works for v7.1.0 and v7.2.0.
 
-
-
-#### Verison tested
 
 
 #### Downloading steps
@@ -29,8 +26,9 @@ After `git clone` the ESMA-baselibs, for each lib, it generates three blank file
 ```
 git clone --recurse-submodules -b v6.2.14 https://github.com/GEOS-ESM/ESMA-Baselibs.git
 ```
-This will create a directory `ESMA-Baselibs`.
-2. Enter `ESMA-Baselibs`, and download libraries not held on github
+, which will create a directory `ESMA-Baselibs`.
+
+2. Enter the directory `ESMA-Baselibs`, and download libraries not held on github
 ```
 cd ESMA-Baselibs
 make download
