@@ -20,6 +20,8 @@ EMSA-baselibs includes low-level libs (e.g., NetCDF, jpeg) used by GEOSgcm. The 
 
 Though we document the installation steps for ESMA-baselibs v6.2.14 here, this guide also works for v7.1.0 and v7.2.0.
 
+The installation steps can be further simplified by creating a customed version of `ESMA-baselibs` with `expat` included.
+
 ### Download ESMA-baselibs
 1. Obtain ESMA Baselibs **v6.2.14** from https://github.com/GEOS-ESM/ESMA-Baselibs
 ```
